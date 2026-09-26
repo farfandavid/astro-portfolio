@@ -564,7 +564,7 @@ import Layout from "../layouts/Layout.astro";
 		btnSend.textContent = "Enviando...";
 		formData.append("access_key", "1535b118-2140-450c-9b47-3c3fa65ba9d4");
 		formData.append("subject", `${name} <${email}>`);
-		formData.append("from_name", name);
+		formData.append("from_name", `FarfetchDev - ${name}`);
 
 		try {
 			const response = await fetch("https://api.web3forms.com/submit", {
