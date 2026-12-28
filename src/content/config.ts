@@ -66,6 +66,8 @@ const projectsCollection = defineCollection({
     image: z.string(),
     github: z.string().url().optional(),
     web: z.string().url().optional(),
+    privacyUrl: z.string().optional(),
+    termsUrl: z.string().optional(),
     order: z.number().default(0),
   }),
 });

@@ -81,7 +81,7 @@ const contactChannels = [
 
         <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 pt-2">
           <a
-            href={localizedPath("/apps", lang)}
+            href="#apps"
             class="inline-flex items-center justify-center gap-2.5 rounded-xl bg-brass px-6 py-3.5 text-sm font-semibold text-canvas hover:bg-brass-soft transition-colors"
           >
             <span>{t.hero.primaryCta}</span>
@@ -106,35 +106,20 @@ const contactChannels = [
         </div>
       </div>
 
-      <!-- Understated editorial key strip -->
+      <!-- Informative focus & tech strip -->
       <div class="mt-12 sm:mt-16 pt-8 border-t border-hairline grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8">
-        <div class="min-w-0">
-          <p class="font-mono text-xs uppercase tracking-[0.14em] text-ink-muted">
-            {t.hero.metricAppsLabel}
-          </p>
-          <p class="mt-1.5 flex flex-wrap items-baseline gap-x-2 gap-y-1 font-serif text-2xl sm:text-3xl text-ink">
-            <span>{t.hero.metricAppsValue}</span>
-            <span class="font-sans text-sm text-ink-secondary font-normal">
-              Elixir Order · GiraDecide · Order Bottles!
-            </span>
-          </p>
-        </div>
-        <div class="min-w-0">
-          <p class="font-mono text-xs uppercase tracking-[0.14em] text-ink-muted">
-            {t.hero.metricFocusLabel}
-          </p>
-          <p class="mt-1.5 font-serif text-2xl sm:text-3xl text-ink">
-            {t.hero.metricFocusValue}
-          </p>
-        </div>
-        <div class="min-w-0">
-          <p class="font-mono text-xs uppercase tracking-[0.14em] text-ink-muted">
-            {t.hero.metricLegalLabel}
-          </p>
-          <p class="mt-1.5 font-serif text-2xl sm:text-3xl text-jade">
-            {t.hero.metricLegalValue}
-          </p>
-        </div>
+        {
+          t.hero.highlights.map((item) => (
+            <div class="min-w-0">
+              <p class="font-mono text-xs uppercase tracking-[0.14em] text-brass">
+                {item.label}
+              </p>
+              <p class="mt-1.5 text-sm sm:text-base font-medium text-ink-secondary">
+                {item.value}
+              </p>
+            </div>
+          ))
+        }
       </div>
     </div>
   </section>
@@ -276,79 +261,7 @@ const contactChannels = [
     </div>
   </section>
 
-  <!-- 05 / Legal & Privacy Hub Callout -->
-  <section class="py-16 sm:py-24 section-divider">
-    <div class="mx-auto max-w-6xl px-4 sm:px-8">
-      <div class="surface-card rounded-2xl sm:rounded-3xl p-5 sm:p-8 lg:p-11 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <div class="lg:col-span-7 space-y-4 min-w-0">
-          <p class="section-kicker">{t.legalBanner.kicker}</p>
-          <h2 class="font-serif text-3xl sm:text-4xl font-medium text-ink leading-tight">
-            {t.legalBanner.heading}
-          </h2>
-          <p class="text-ink-secondary leading-relaxed">
-            {t.legalBanner.description}
-          </p>
-          <div class="flex flex-wrap items-center gap-3 sm:gap-4 pt-2">
-            <a
-              href={localizedPath("/legal", lang)}
-              class="inline-flex items-center gap-2 rounded-xl bg-jade px-5 py-3 text-sm font-semibold text-canvas hover:bg-jade-soft transition-colors"
-            >
-              <span>{t.legalBanner.cta}</span>
-              <svg
-                class="h-4 w-4 shrink-0"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="M5 12h14M13 5l7 7-7 7" />
-              </svg>
-            </a>
-            <a
-              href="/app-ads.txt"
-              class="inline-flex items-center gap-2 rounded-xl border border-hairline px-4 py-3 font-mono text-xs text-ink-secondary hover:text-ink hover:border-ink/25 transition-colors"
-            >
-              {t.legalBanner.appAdsLabel}
-            </a>
-          </div>
-        </div>
-
-        <div class="lg:col-span-5 space-y-3 min-w-0">
-          {
-            apps.map((app) => (
-              <div class="rounded-xl border border-hairline bg-canvas/70 px-4 py-3.5 flex flex-wrap items-center justify-between gap-2 sm:gap-4">
-                <div class="min-w-0 flex-1">
-                  <p class="font-medium text-sm text-ink">{app.data.title}</p>
-                  {app.data.packageName && (
-                    <p class="font-mono text-[11px] text-ink-muted break-all">{app.data.packageName}</p>
-                  )}
-                </div>
-                <div class="flex items-center gap-2.5 font-mono text-xs shrink-0">
-                  <a
-                    href={localizedPath(`/apps/${app.data.appSlug}/privacy`, lang)}
-                    class="text-jade hover:text-jade-soft transition-colors"
-                  >
-                    {t.appsSection.privacyLink}
-                  </a>
-                  <span class="text-ink-muted">/</span>
-                  <a
-                    href={localizedPath(`/apps/${app.data.appSlug}/terms`, lang)}
-                    class="text-brass hover:text-brass-soft transition-colors"
-                  >
-                    {t.appsSection.termsLink}
-                  </a>
-                </div>
-              </div>
-            ))
-          }
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 06 / Contact -->
+  <!-- 05 / Contact -->
   <section id="contact" class="py-16 sm:py-24 section-divider scroll-mt-20">
     <div class="mx-auto max-w-6xl px-4 sm:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">

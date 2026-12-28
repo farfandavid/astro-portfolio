@@ -271,6 +271,21 @@ const accentTextClass =
                 <span class="font-mono text-xs text-ink-muted">→</span>
               </a>
             </div>
+
+            <div class="pt-4 border-t border-hairline space-y-3">
+              <h3 class="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted">
+                {t.appDetail.dataDeletionTitle}
+              </h3>
+              <p class="text-xs text-ink-secondary leading-relaxed">
+                {t.appDetail.dataDeletionText}
+              </p>
+              <a
+                href={`mailto:${contactEmail}?subject=${encodeURIComponent(`${t.appDetail.dataDeletionSubjectPrefix}${title}`)}`}
+                class="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 w-full rounded-xl bg-brass px-4 py-3 text-sm font-semibold text-canvas hover:bg-brass-soft transition-colors text-center"
+              >
+                <span>{t.appDetail.dataDeletionAction}</span>
+              </a>
+            </div>
           </div>
         </aside>
       </div>

@@ -15,7 +15,7 @@ const year = new Date().getFullYear();
   <div class="mx-auto max-w-6xl px-4 sm:px-8 py-12 sm:py-14">
     <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-hairline">
       <!-- Brand column -->
-      <div class="md:col-span-5 space-y-4">
+      <div class="md:col-span-6 space-y-4">
         <a href={localizedPath("/", lang)} class="inline-flex items-center gap-3">
           <img
             src="/icon_logo_v2.png"
@@ -91,7 +91,7 @@ const year = new Date().getFullYear();
       </div>
 
       <!-- Navigation -->
-      <div class="md:col-span-2 space-y-3">
+      <div class="md:col-span-3 space-y-3">
         <p class="font-mono text-xs uppercase tracking-[0.14em] text-ink-muted">
           {t.footer.sectionsTitle}
         </p>
@@ -120,7 +120,7 @@ const year = new Date().getFullYear();
       </div>
 
       <!-- Android Apps -->
-      <div class="md:col-span-2 space-y-3">
+      <div class="md:col-span-3 space-y-3">
         <p class="font-mono text-xs uppercase tracking-[0.14em] text-ink-muted">
           {t.footer.appsTitle}
         </p>
@@ -138,40 +138,6 @@ const year = new Date().getFullYear();
           <li>
             <a href={localizedPath("/apps/order-bottles", lang)} class="hover:text-ink transition-colors">
               Order Bottles!
-            </a>
-          </li>
-        </ul>
-      </div>
-
-      <!-- Legal -->
-      <div class="md:col-span-3 space-y-3">
-        <p class="font-mono text-xs uppercase tracking-[0.14em] text-ink-muted">
-          {t.footer.legalTitle}
-        </p>
-        <ul class="space-y-2.5 text-sm text-ink-secondary">
-          <li>
-            <a href={localizedPath("/legal", lang)} class="hover:text-brass transition-colors font-medium text-ink">
-              {t.footer.privacyAll}
-            </a>
-          </li>
-          <li>
-            <a href={localizedPath("/apps/elixir-order/privacy", lang)} class="hover:text-ink transition-colors">
-              Elixir Order · {t.appsSection.privacyLink}
-            </a>
-          </li>
-          <li>
-            <a href={localizedPath("/apps/giradecide/privacy", lang)} class="hover:text-ink transition-colors">
-              GiraDecide · {t.appsSection.privacyLink}
-            </a>
-          </li>
-          <li>
-            <a href={localizedPath("/apps/order-bottles/privacy", lang)} class="hover:text-ink transition-colors">
-              Order Bottles! · {t.appsSection.privacyLink}
-            </a>
-          </li>
-          <li>
-            <a href="/app-ads.txt" class="font-mono text-xs text-ink-muted hover:text-ink transition-colors">
-              /{t.footer.appAds}
             </a>
           </li>
         </ul>

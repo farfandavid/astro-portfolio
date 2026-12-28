@@ -32,7 +32,7 @@ const otherDocUrl = localizedPath(`/apps/${appSlug}/${otherDocType}`, lang);
 const otherLang: Locale = lang === "es" ? "en" : "es";
 const otherLangUrl = switchLocalePath(Astro.url.pathname, otherLang);
 const appUrl = localizedPath(`/apps/${appSlug}`, lang);
-const legalUrl = localizedPath("/legal", lang);
+const appsUrl = localizedPath("/apps", lang);
 ---
 
 <Layout title={`${title} | FarfetchDev`} description={description} lang={lang}>
@@ -43,8 +43,8 @@ const legalUrl = localizedPath("/legal", lang);
         aria-label="Breadcrumb"
         class="flex flex-wrap items-center gap-2 font-mono text-xs text-ink-muted"
       >
-        <a href={legalUrl} class="hover:text-brass transition-colors">
-          {t.legalDoc.backLegal}
+        <a href={appsUrl} class="hover:text-brass transition-colors">
+          {t.legalDoc.backApps}
         </a>
         <span>/</span>
         <a href={appUrl} class="hover:text-brass transition-colors">

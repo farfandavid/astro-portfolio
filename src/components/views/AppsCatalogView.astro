@@ -51,34 +51,6 @@ const apps = (await getCollection("apps", ({ data }) => data.lang === lang)).sor
       <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
         {apps.map((app) => <AppCard app={app} lang={lang} />)}
       </div>
-
-      <!-- Direct link to Legal Hub -->
-      <div class="surface-card rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-        <div class="space-y-1.5">
-          <p class="font-mono text-xs uppercase tracking-[0.14em] text-jade">
-            {t.legalPage.kicker}
-          </p>
-          <p class="text-lg font-medium text-ink">{t.legalBanner.heading}</p>
-          <p class="text-sm text-ink-secondary">{t.legalBanner.description}</p>
-        </div>
-        <a
-          href={localizedPath("/legal", lang)}
-          class="shrink-0 inline-flex items-center gap-2 rounded-xl bg-surface-elevated border border-hairline px-5 py-3 text-sm font-semibold text-ink hover:border-brass/50 hover:text-brass transition-colors"
-        >
-          <span>{t.legalBanner.cta}</span>
-          <svg
-            class="h-4 w-4"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path d="M5 12h14M13 5l7 7-7 7" />
-          </svg>
-        </a>
-      </div>
     </div>
   </section>
 </Layout>

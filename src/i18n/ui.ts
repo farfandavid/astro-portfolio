@@ -19,7 +19,6 @@ export const ui = {
       about: "Perfil",
       apps: "Apps Android",
       projects: "Proyectos Web",
-      legal: "Legal & Privacidad",
       contact: "Contacto",
       menuLabel: "Abrir menú de navegación",
       closeMenuLabel: "Cerrar menú",
@@ -30,20 +29,28 @@ export const ui = {
       headlineAccent: "apps Android",
       headlineEnd: "diseñadas con oficio.",
       lead: "Soy Analista Programador y Desarrollador Full Stack. Construyo aplicaciones web rápidas, herramientas con inteligencia artificial y juegos móviles para Android enfocados en la claridad, la privacidad y el detalle.",
-      primaryCta: "Explorar Apps Android",
+      primaryCta: "Explorar mis proyectos",
       secondaryCta: "Hablemos",
-      metricAppsLabel: "Apps Android",
-      metricAppsValue: "03",
-      metricFocusLabel: "Especialidad",
-      metricFocusValue: "Web + Mobile",
-      metricLegalLabel: "Transparencia",
-      metricLegalValue: "Docs ES / EN",
+      highlights: [
+        {
+          label: "Desarrollo Web",
+          value: "Astro · React · TypeScript · Node.js",
+        },
+        {
+          label: "Apps Android",
+          value: "Kotlin · Firebase · Room · Offline-First",
+        },
+        {
+          label: "IA & Agentes",
+          value: "Gemini · Antigravity · Flujos con IA",
+        },
+      ],
     },
     about: {
       kicker: "01 / Perfil",
       heading: "Ingeniería práctica entre la web moderna y el ecosistema Android.",
       p1: "Combino desarrollo web full stack con la creación de aplicaciones móviles nativas para Android. Me interesa que cada producto —desde una herramienta con IA hasta un juego de rompecabezas— se sienta sólido, ágil y respetuoso con las personas que lo usan.",
-      p2: "Diseño tanto la arquitectura técnica como la experiencia visual: bases de datos locales y en la nube, interfaces limpias, rendimiento real y documentación legal transparente lista para publicación en Google Play.",
+      p2: "Diseño tanto la arquitectura técnica como la experiencia visual: bases de datos locales y en la nube, interfaces limpias, rendimiento real y productos pensados para funcionar bien en cualquier dispositivo.",
       pillars: [
         {
           index: "01",
@@ -66,7 +73,7 @@ export const ui = {
       kicker: "02 / Aplicaciones Android",
       heading: "Apps y juegos desarrollados bajo FarfetchDev.",
       subheading:
-        "Cada aplicación cuenta con su ficha técnica, políticas de privacidad y términos de servicio accesibles en español e inglés.",
+        "Explora cada aplicación para conocer sus características, arquitectura y su documentación de privacidad y términos.",
       viewAll: "Ver catálogo completo",
       viewApp: "Ver detalles",
       privacyLink: "Privacidad",
@@ -81,6 +88,8 @@ export const ui = {
         "Experimentos y productos construidos con Astro, React, Node.js e inteligencia artificial generativa.",
       codeLabel: "Código",
       liveLabel: "Sitio web",
+      privacyLink: "Privacidad",
+      termsLink: "Términos",
     },
     stackSection: {
       kicker: "04 / Stack & Capacidades",
@@ -111,19 +120,11 @@ export const ui = {
         "Respeto por la privacidad: mínima recolección de datos y políticas transparentes.",
       ],
     },
-    legalBanner: {
-      kicker: "05 / Centro Legal & Transparencia",
-      heading: "Políticas de Privacidad y Términos de Servicio para todas mis apps.",
-      description:
-        "Consulta de forma directa cómo cada aplicación Android gestiona los datos locales, servicios en la nube, permisos del dispositivo y tus derechos de eliminación de datos.",
-      cta: "Abrir Centro Legal",
-      appAdsLabel: "Verificación app-ads.txt",
-    },
     contact: {
-      kicker: "06 / Contacto",
+      kicker: "05 / Contacto",
       heading: "Construyamos algo juntos.",
       description:
-        "¿Tienes un proyecto web, una idea móvil, o consultas de soporte y privacidad sobre alguna de mis apps? Escríbeme directamente.",
+        "¿Tienes un proyecto web, una idea móvil, o consultas de soporte sobre alguna de mis apps? Escríbeme directamente.",
       channelsTitle: "Canales directos",
       supportNote: "Soporte y privacidad de apps Android:",
       copyLabel: "Copiar",
@@ -147,7 +148,7 @@ export const ui = {
         "Catálogo de aplicaciones y juegos Android desarrollados por FarfetchDev: Elixir Order, GiraDecide y Order Bottles!.",
       kicker: "Catálogo Android",
       heading: "Aplicaciones & Juegos Móviles",
-      lead: "Experiencias móviles diseñadas para entretener y resolver momentos cotidianos, con foco en rendimiento offline, estética cuidada y transparencia en el manejo de datos.",
+      lead: "Experiencias móviles diseñadas para entretener y resolver momentos cotidianos, con foco en rendimiento offline, estética cuidada y respeto por tu privacidad.",
       backHome: "Volver al inicio",
     },
     appDetail: {
@@ -160,33 +161,20 @@ export const ui = {
       featuresTitle: "Características principales",
       privacySnapshotTitle: "Resumen de privacidad y permisos",
       techTitle: "Tecnologías utilizadas",
-      legalBoxTitle: "Documentación legal",
+      legalBoxTitle: "Documentación legal y privacidad",
       legalBoxText:
-        "Consulta las políticas oficiales vigentes para esta aplicación, listas para verificación de usuarios y Google Play.",
+        "Consulta las políticas oficiales vigentes para esta aplicación o solicita la eliminación de tus datos y soporte.",
       readPrivacy: "Política de Privacidad",
       readTerms: "Términos del Servicio",
+      dataDeletionTitle: "Eliminación de datos y soporte",
+      dataDeletionText:
+        "Si necesitas eliminar datos asociados a esta aplicación o realizar una consulta sobre tu privacidad, puedes enviarnos una solicitud directa por correo.",
+      dataDeletionAction: "Solicitar eliminación de datos",
+      dataDeletionSubjectPrefix: "Solicitud de eliminación de datos - ",
       otherAppsTitle: "Otras apps de FarfetchDev",
     },
-    legalPage: {
-      title: "Centro Legal y Privacidad | FarfetchDev",
-      description:
-        "Políticas de Privacidad, Términos del Servicio y solicitudes de eliminación de datos para las aplicaciones Android de FarfetchDev.",
-      kicker: "Centro Legal",
-      heading: "Privacidad, Términos y Transparencia",
-      lead: "Aquí reunimos todos los documentos legales vigentes de las aplicaciones desarrolladas por FarfetchDev. Cada documento está disponible en español e inglés.",
-      privacyBtn: "Política de Privacidad",
-      termsBtn: "Términos del Servicio",
-      appDetailsBtn: "Ver app",
-      deletionTitle: "Eliminación de datos y soporte",
-      deletionText:
-        "Si necesitas solicitar la eliminación de tu cuenta o datos sincronizados en la nube (por ejemplo, en Elixir Order), o tienes dudas sobre privacidad en cualquiera de nuestras apps, escribe a nuestro correo de soporte indicando el nombre de la aplicación.",
-      deletionAction: "Enviar solicitud por correo",
-      admobTitle: "Publicidad autorizada (app-ads.txt)",
-      admobText:
-        "El archivo oficial app-ads.txt para verificación de vendedores autorizados de publicidad móvil está alojado en la raíz de este dominio.",
-    },
     legalDoc: {
-      backLegal: "Centro Legal",
+      backApps: "Apps Android",
       backApp: "Ficha de la app",
       privacyType: "Política de Privacidad",
       termsType: "Términos del Servicio",
@@ -204,9 +192,6 @@ export const ui = {
       rights: "Todos los derechos reservados.",
       sectionsTitle: "Navegación",
       appsTitle: "Apps Android",
-      legalTitle: "Legal",
-      privacyAll: "Centro Legal",
-      appAds: "app-ads.txt",
     },
   },
   en: {
@@ -223,7 +208,6 @@ export const ui = {
       about: "Profile",
       apps: "Android Apps",
       projects: "Web Projects",
-      legal: "Legal & Privacy",
       contact: "Contact",
       menuLabel: "Open navigation menu",
       closeMenuLabel: "Close menu",
@@ -234,20 +218,28 @@ export const ui = {
       headlineAccent: "Android apps",
       headlineEnd: "built with craft.",
       lead: "I'm a Programmer Analyst and Full Stack Developer. I build fast web applications, AI-powered tools, and Android mobile games focused on clarity, user privacy, and polish.",
-      primaryCta: "Explore Android Apps",
+      primaryCta: "Explore my projects",
       secondaryCta: "Get in touch",
-      metricAppsLabel: "Android Apps",
-      metricAppsValue: "03",
-      metricFocusLabel: "Focus",
-      metricFocusValue: "Web + Mobile",
-      metricLegalLabel: "Transparency",
-      metricLegalValue: "ES / EN Docs",
+      highlights: [
+        {
+          label: "Web Engineering",
+          value: "Astro · React · TypeScript · Node.js",
+        },
+        {
+          label: "Android Apps",
+          value: "Kotlin · Firebase · Room · Offline-First",
+        },
+        {
+          label: "AI & Agents",
+          value: "Gemini · Antigravity · AI Workflows",
+        },
+      ],
     },
     about: {
       kicker: "01 / Profile",
       heading: "Practical engineering across the modern web and the Android ecosystem.",
       p1: "I combine full stack web engineering with native Android mobile development. Every product I ship—from an AI web utility to an offline-first puzzle game—is designed to feel responsive, dependable, and respectful of its users.",
-      p2: "I care equally about technical architecture and visual craft: local and cloud persistence, clean interfaces, real-world performance, and clear legal documentation ready for Google Play.",
+      p2: "I care equally about technical architecture and visual craft: local and cloud persistence, clean interfaces, real-world performance, and products built to work smoothly on every screen.",
       pillars: [
         {
           index: "01",
@@ -270,7 +262,7 @@ export const ui = {
       kicker: "02 / Android Applications",
       heading: "Mobile apps & games published under FarfetchDev.",
       subheading:
-        "Each app comes with a dedicated overview, privacy policy, and terms of service available in both Spanish and English.",
+        "Open any application to explore its features, architecture, privacy policy, and terms of service.",
       viewAll: "View full catalog",
       viewApp: "View details",
       privacyLink: "Privacy",
@@ -285,6 +277,8 @@ export const ui = {
         "Products and experiments crafted with Astro, React, Node.js, and generative AI.",
       codeLabel: "Source",
       liveLabel: "Live site",
+      privacyLink: "Privacy",
+      termsLink: "Terms",
     },
     stackSection: {
       kicker: "04 / Stack & Capabilities",
@@ -315,19 +309,11 @@ export const ui = {
         "Privacy-respecting defaults: minimal data collection and transparent policies.",
       ],
     },
-    legalBanner: {
-      kicker: "05 / Legal & Privacy Hub",
-      heading: "Privacy Policies and Terms of Service for all my apps.",
-      description:
-        "Review how each Android application handles local storage, optional cloud services, device permissions, and your data deletion rights.",
-      cta: "Open Legal Hub",
-      appAdsLabel: "app-ads.txt Verification",
-    },
     contact: {
-      kicker: "06 / Contact",
+      kicker: "05 / Contact",
       heading: "Let's build something together.",
       description:
-        "Have a web project, a mobile idea, or support and privacy questions regarding one of my Android apps? Reach out directly.",
+        "Have a web project, a mobile idea, or support questions regarding one of my Android apps? Reach out directly.",
       channelsTitle: "Direct channels",
       supportNote: "Android apps support & privacy:",
       copyLabel: "Copy",
@@ -351,7 +337,7 @@ export const ui = {
         "Catalog of Android apps and mobile games developed by FarfetchDev: Elixir Order, GiraDecide, and Order Bottles!.",
       kicker: "Android Catalog",
       heading: "Mobile Apps & Games",
-      lead: "Mobile experiences designed for focus, fun, and everyday decisions—built with offline reliability, clean visuals, and transparent privacy practices.",
+      lead: "Mobile experiences designed for focus, fun, and everyday decisions—built with offline reliability, clean visuals, and respect for your privacy.",
       backHome: "Back to home",
     },
     appDetail: {
@@ -364,33 +350,20 @@ export const ui = {
       featuresTitle: "Key features",
       privacySnapshotTitle: "Privacy & permissions snapshot",
       techTitle: "Tech stack",
-      legalBoxTitle: "Legal documentation",
+      legalBoxTitle: "Legal & privacy",
       legalBoxText:
-        "Review the official up-to-date policies for this application, ready for users and Google Play verification.",
+        "Review the official up-to-date policies for this application or submit a data deletion and support request.",
       readPrivacy: "Privacy Policy",
       readTerms: "Terms of Service",
+      dataDeletionTitle: "Data deletion & support",
+      dataDeletionText:
+        "If you need to request deletion of data associated with this app or have a privacy question, email our support address directly.",
+      dataDeletionAction: "Request data deletion",
+      dataDeletionSubjectPrefix: "Data Deletion Request - ",
       otherAppsTitle: "More apps by FarfetchDev",
     },
-    legalPage: {
-      title: "Legal & Privacy Hub | FarfetchDev",
-      description:
-        "Privacy Policies, Terms of Service, and data deletion instructions for FarfetchDev Android applications.",
-      kicker: "Legal Hub",
-      heading: "Privacy, Terms & Transparency",
-      lead: "All current legal documents for applications developed by FarfetchDev in one place. Every document is available in both English and Spanish.",
-      privacyBtn: "Privacy Policy",
-      termsBtn: "Terms of Service",
-      appDetailsBtn: "App details",
-      deletionTitle: "Data deletion & support",
-      deletionText:
-        "If you want to request deletion of your cloud account or synced data (for example, in Elixir Order), or have privacy questions about any app, email our support address with the app name.",
-      deletionAction: "Send email request",
-      admobTitle: "Authorized ad sellers (app-ads.txt)",
-      admobText:
-        "The official app-ads.txt file verifying authorized mobile ad sellers is hosted at the root of this domain.",
-    },
     legalDoc: {
-      backLegal: "Legal Hub",
+      backApps: "Android Apps",
       backApp: "App overview",
       privacyType: "Privacy Policy",
       termsType: "Terms of Service",
@@ -408,9 +381,6 @@ export const ui = {
       rights: "All rights reserved.",
       sectionsTitle: "Navigation",
       appsTitle: "Android Apps",
-      legalTitle: "Legal",
-      privacyAll: "Legal Hub",
-      appAds: "app-ads.txt",
     },
   },
 } as const;
