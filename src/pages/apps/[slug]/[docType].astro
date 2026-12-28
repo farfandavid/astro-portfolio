@@ -1,0 +1,20 @@
+---
+import { getCollection, type CollectionEntry } from "astro:content";
+import LegalDocumentView from "../../../components/views/LegalDocumentView.astro";
+
+export async function getStaticPaths() {
+  const docs = await getCollection("legal", ({ data }) => data.lang === "es");
+  return docs.map((doc) => ({
+    params: { slug: doc.data.appSlug, docType: doc.data.docType },
+    props: { doc },
+  }));
+}
+
+interface Props {
+  doc: CollectionEntry<"legal">;
+}
+
+const { doc } = Astro.props;
+---
+
+<LegalDocumentView doc={doc} lang="es" />

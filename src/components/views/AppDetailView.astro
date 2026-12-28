@@ -1,0 +1,312 @@
+---
+import { getCollection, type CollectionEntry } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import { getTranslations, localizedPath } from "../../i18n/utils";
+import type { Locale } from "../../i18n/ui";
+
+interface Props {
+  app: CollectionEntry<"apps">;
+  lang: Locale;
+}
+
+const { app, lang } = Astro.props;
+const t = getTranslations(lang);
+const { Content } = await app.render();
+
+const {
+  appSlug,
+  title,
+  tagline,
+  summary,
+  category,
+  packageName,
+  statusLabel,
+  platform,
+  banner,
+  accent,
+  playStoreUrl,
+  contactEmail,
+  techStack,
+  highlights,
+  privacySnapshot,
+} = app.data;
+
+const otherApps = (
+  await getCollection(
+    "apps",
+    ({ data }) => data.lang === lang && data.appSlug !== appSlug
+  )
+).sort((a, b) => a.data.order - b.data.order);
+
+const privacyUrl = localizedPath(`/apps/${appSlug}/privacy`, lang);
+const termsUrl = localizedPath(`/apps/${appSlug}/terms`, lang);
+
+const accentTextClass =
+  accent === "emerald"
+    ? "text-jade"
+    : accent === "coral"
+      ? "text-terracotta"
+      : "text-brass";
+---
+
+<Layout
+  title={`${title} | FarfetchDev`}
+  description={summary}
+  lang={lang}
+  ogImage={banner}
+>
+  <article class="pt-10 pb-16 sm:pt-16 sm:pb-20">
+    <div class="mx-auto max-w-6xl px-4 sm:px-8 space-y-12 sm:space-y-14">
+      <!-- Breadcrumb -->
+      <a
+        href={localizedPath("/apps", lang)}
+        class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-ink-muted hover:text-brass transition-colors"
+      >
+        <svg
+          class="h-3.5 w-3.5 shrink-0"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M19 12H5M11 19l-7-7 7-7" />
+        </svg>
+        <span>{t.appDetail.backToApps}</span>
+      </a>
+
+      <!-- Hero Header + Banner -->
+      <header class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <div class="lg:col-span-6 space-y-5 animate-fade-up min-w-0">
+          <p class:list={["font-mono text-xs uppercase tracking-[0.16em]", accentTextClass]}>
+            {category}
+          </p>
+          <h1 class="font-serif text-3xl sm:text-5xl font-medium text-ink leading-[1.08]">
+            {title}
+          </h1>
+          <p class="text-base sm:text-lg text-ink-secondary leading-relaxed">
+            {tagline}
+          </p>
+
+          <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-2">
+            {
+              playStoreUrl ? (
+                <a
+                  href={playStoreUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 rounded-xl bg-brass px-5 py-3 text-sm font-semibold text-canvas hover:bg-brass-soft transition-colors"
+                >
+                  <span>{t.appsSection.playStore}</span>
+                  <svg
+                    class="h-4 w-4 shrink-0"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M7 17 17 7M7 7h10v10" />
+                  </svg>
+                </a>
+              ) : (
+                <span class="inline-flex items-center gap-2 rounded-xl border border-hairline bg-surface px-4 py-2.5 font-mono text-xs text-ink-secondary">
+                  {statusLabel}
+                </span>
+              )
+            }
+            <a
+              href={privacyUrl}
+              class="inline-flex items-center gap-2 rounded-xl border border-hairline bg-surface px-4 py-2.5 text-sm font-medium text-ink hover:border-jade/50 hover:text-jade transition-colors"
+            >
+              {t.appDetail.readPrivacy}
+            </a>
+            <a
+              href={termsUrl}
+              class="inline-flex items-center gap-2 rounded-xl border border-hairline bg-surface px-4 py-2.5 text-sm font-medium text-ink hover:border-brass/50 hover:text-brass transition-colors"
+            >
+              {t.appDetail.readTerms}
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 min-w-0">
+          <div class="surface-card rounded-2xl overflow-hidden aspect-video">
+            <img
+              src={banner}
+              alt={`${title} key art`}
+              class="h-full w-full object-cover"
+            />
+          </div>
+        </div>
+      </header>
+
+      <!-- Metadata Strip -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 py-6 border-y border-hairline">
+        <div class="min-w-0">
+          <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted">
+            {t.appDetail.platformLabel}
+          </p>
+          <p class="mt-1 text-sm font-medium text-ink">{platform}</p>
+        </div>
+        <div class="min-w-0">
+          <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted">
+            {t.appDetail.statusLabel}
+          </p>
+          <p class="mt-1 text-sm font-medium text-ink">{statusLabel}</p>
+        </div>
+        {
+          packageName && (
+            <div class="min-w-0">
+              <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted">
+                {t.appDetail.packageLabel}
+              </p>
+              <p class="mt-1 font-mono text-xs text-brass break-all">{packageName}</p>
+            </div>
+          )
+        }
+        <div class="min-w-0">
+          <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted">
+            {t.appDetail.supportLabel}
+          </p>
+          <a
+            href={`mailto:${contactEmail}`}
+            class="mt-1 block font-mono text-xs text-ink hover:text-brass transition-colors break-all"
+          >
+            {contactEmail}
+          </a>
+        </div>
+      </div>
+
+      <!-- Body + Sidebar -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+        <div class="lg:col-span-7 space-y-10 sm:space-y-12 min-w-0">
+          <!-- Markdown Body -->
+          <section class="space-y-4">
+            <h2 class="font-mono text-xs uppercase tracking-[0.14em] text-brass">
+              {t.appDetail.overviewTitle}
+            </h2>
+            <div class="editorial-prose">
+              <Content />
+            </div>
+          </section>
+
+          <!-- Key Features -->
+          <section class="space-y-5">
+            <h2 class="font-mono text-xs uppercase tracking-[0.14em] text-brass">
+              {t.appDetail.featuresTitle}
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {
+                highlights.map((item) => (
+                  <div class="surface-card rounded-xl p-5 space-y-2 min-w-0">
+                    <h3 class="text-base font-semibold text-ink">{item.title}</h3>
+                    <p class="text-sm text-ink-secondary leading-relaxed">
+                      {item.description}
+                    </p>
+                  </div>
+                ))
+              }
+            </div>
+          </section>
+        </div>
+
+        <!-- Right Sidebar: Privacy Snapshot, Tech Stack, Legal Box -->
+        <aside class="lg:col-span-5 space-y-6 min-w-0">
+          <div class="surface-card rounded-2xl p-5 sm:p-6 space-y-4">
+            <h2 class="font-mono text-xs uppercase tracking-[0.14em] text-jade">
+              {t.appDetail.privacySnapshotTitle}
+            </h2>
+            <dl class="divide-y divide-hairline">
+              {
+                privacySnapshot.map((row) => (
+                  <div class="py-3 first:pt-0 last:pb-0 flex flex-col gap-0.5">
+                    <dt class="font-mono text-[11px] uppercase tracking-[0.1em] text-ink-muted">
+                      {row.label}
+                    </dt>
+                    <dd class="text-sm text-ink break-words">{row.value}</dd>
+                  </div>
+                ))
+              }
+            </dl>
+          </div>
+
+          <div class="surface-card rounded-2xl p-5 sm:p-6 space-y-4">
+            <h2 class="font-mono text-xs uppercase tracking-[0.14em] text-ink-muted">
+              {t.appDetail.techTitle}
+            </h2>
+            <div class="flex flex-wrap gap-2">
+              {
+                techStack.map((tech) => (
+                  <span class="rounded-lg bg-ink/[0.04] border border-hairline px-3 py-1.5 font-mono text-xs text-ink">
+                    {tech}
+                  </span>
+                ))
+              }
+            </div>
+          </div>
+
+          <div class="surface-card rounded-2xl p-5 sm:p-6 space-y-4">
+            <h2 class="font-mono text-xs uppercase tracking-[0.14em] text-brass">
+              {t.appDetail.legalBoxTitle}
+            </h2>
+            <p class="text-sm text-ink-secondary leading-relaxed">
+              {t.appDetail.legalBoxText}
+            </p>
+            <div class="flex flex-col gap-2.5 pt-1">
+              <a
+                href={privacyUrl}
+                class="flex items-center justify-between rounded-xl border border-hairline bg-canvas/70 px-4 py-3 text-sm font-medium text-ink hover:border-jade/50 hover:text-jade transition-colors"
+              >
+                <span>{t.appDetail.readPrivacy}</span>
+                <span class="font-mono text-xs text-ink-muted">→</span>
+              </a>
+              <a
+                href={termsUrl}
+                class="flex items-center justify-between rounded-xl border border-hairline bg-canvas/70 px-4 py-3 text-sm font-medium text-ink hover:border-brass/50 hover:text-brass transition-colors"
+              >
+                <span>{t.appDetail.readTerms}</span>
+                <span class="font-mono text-xs text-ink-muted">→</span>
+              </a>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Other Apps -->
+      {
+        otherApps.length > 0 && (
+          <section class="pt-12 border-t border-hairline space-y-6">
+            <h2 class="font-mono text-xs uppercase tracking-[0.14em] text-ink-muted">
+              {t.appDetail.otherAppsTitle}
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+              {otherApps.map((other) => (
+                <a
+                  href={localizedPath(`/apps/${other.data.appSlug}`, lang)}
+                  class="surface-card surface-card-interactive rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5 min-w-0"
+                >
+                  <img
+                    src={other.data.banner}
+                    alt={other.data.title}
+                    class="h-36 sm:h-20 w-full sm:w-32 rounded-xl object-cover shrink-0 border border-hairline"
+                    loading="lazy"
+                  />
+                  <div class="space-y-1 min-w-0">
+                    <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted">
+                      {other.data.category}
+                    </p>
+                    <p class="font-serif text-xl text-ink truncate">{other.data.title}</p>
+                    <p class="text-xs text-ink-secondary line-clamp-2">{other.data.tagline}</p>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </section>
+        )
+      }
+    </div>
+  </article>
+</Layout>

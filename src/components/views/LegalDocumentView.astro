@@ -1,0 +1,204 @@
+---
+import type { CollectionEntry } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import { getTranslations, localizedPath, switchLocalePath } from "../../i18n/utils";
+import type { Locale } from "../../i18n/ui";
+
+interface Props {
+  doc: CollectionEntry<"legal">;
+  lang: Locale;
+}
+
+const { doc, lang } = Astro.props;
+const t = getTranslations(lang);
+const { Content, headings } = await doc.render();
+
+const {
+  appSlug,
+  appName,
+  docType,
+  title,
+  description,
+  packageName,
+  developer,
+  contactEmail,
+  lastUpdated,
+  summaryPoints,
+} = doc.data;
+
+const tocHeadings = headings.filter((h) => h.depth === 2);
+const otherDocType = docType === "privacy" ? "terms" : "privacy";
+const otherDocUrl = localizedPath(`/apps/${appSlug}/${otherDocType}`, lang);
+const otherLang: Locale = lang === "es" ? "en" : "es";
+const otherLangUrl = switchLocalePath(Astro.url.pathname, otherLang);
+const appUrl = localizedPath(`/apps/${appSlug}`, lang);
+const legalUrl = localizedPath("/legal", lang);
+---
+
+<Layout title={`${title} | FarfetchDev`} description={description} lang={lang}>
+  <article class="pt-10 pb-16 sm:pt-16 sm:pb-20">
+    <div class="mx-auto max-w-6xl px-4 sm:px-8 space-y-10">
+      <!-- Breadcrumbs -->
+      <nav
+        aria-label="Breadcrumb"
+        class="flex flex-wrap items-center gap-2 font-mono text-xs text-ink-muted"
+      >
+        <a href={legalUrl} class="hover:text-brass transition-colors">
+          {t.legalDoc.backLegal}
+        </a>
+        <span>/</span>
+        <a href={appUrl} class="hover:text-brass transition-colors">
+          {appName}
+        </a>
+        <span>/</span>
+        <span class="text-ink-secondary">
+          {docType === "privacy" ? t.legalDoc.privacyType : t.legalDoc.termsType}
+        </span>
+      </nav>
+
+      <!-- Document Header -->
+      <header class="pb-8 border-b border-hairline space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <span
+            class:list={[
+              "font-mono text-xs uppercase tracking-[0.16em]",
+              docType === "privacy" ? "text-jade" : "text-brass",
+            ]}
+          >
+            {docType === "privacy" ? t.legalDoc.privacyType : t.legalDoc.termsType}
+          </span>
+
+          <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+            <a
+              href={otherLangUrl}
+              hreflang={otherLang}
+              class="rounded-lg border border-hairline bg-surface px-3 py-1.5 font-mono text-xs text-ink hover:border-brass/50 hover:text-brass transition-colors"
+            >
+              {t.legalDoc.otherLangLabel}
+            </a>
+            <a
+              href={otherDocUrl}
+              class="rounded-lg border border-hairline bg-surface px-3 py-1.5 font-mono text-xs text-ink-secondary hover:text-ink hover:border-ink/25 transition-colors"
+            >
+              {docType === "privacy" ? t.legalDoc.switchDocTerms : t.legalDoc.switchDocPrivacy} →
+            </a>
+          </div>
+        </div>
+
+        <h1 class="font-serif text-3xl sm:text-5xl font-medium text-ink leading-tight max-w-4xl">
+          {title}
+        </h1>
+
+        <dl class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
+          <div class="min-w-0">
+            <dt class="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted">
+              {t.legalDoc.developer}
+            </dt>
+            <dd class="mt-1 text-sm text-ink font-medium">{developer}</dd>
+          </div>
+          <div class="min-w-0">
+            <dt class="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted">
+              {t.legalDoc.lastUpdated}
+            </dt>
+            <dd class="mt-1 text-sm text-ink font-medium">{lastUpdated}</dd>
+          </div>
+          {
+            packageName && (
+              <div class="min-w-0">
+                <dt class="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted">
+                  {t.legalDoc.packageName}
+                </dt>
+                <dd class="mt-1 font-mono text-xs text-brass break-all">{packageName}</dd>
+              </div>
+            )
+          }
+          <div class="min-w-0">
+            <dt class="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted">
+              {t.legalDoc.contact}
+            </dt>
+            <dd class="mt-1">
+              <a
+                href={`mailto:${contactEmail}`}
+                class="font-mono text-xs text-ink hover:text-brass transition-colors break-all"
+              >
+                {contactEmail}
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </header>
+
+      <!-- Main Layout: Sticky TOC + Markdown Document -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <div class="lg:col-span-8 space-y-8 min-w-0">
+          {
+            summaryPoints.length > 0 && (
+              <section class="surface-card rounded-2xl p-6 space-y-3">
+                <h2 class="font-mono text-xs uppercase tracking-[0.14em] text-jade">
+                  {t.legalDoc.summaryTitle}
+                </h2>
+                <ul class="space-y-2.5 text-sm text-ink-secondary">
+                  {summaryPoints.map((point) => (
+                    <li class="flex items-start gap-2.5 leading-relaxed">
+                      <span class="mt-2 h-1.5 w-1.5 rounded-full bg-jade shrink-0" />
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )
+          }
+
+          <div class="editorial-prose">
+            <Content />
+          </div>
+        </div>
+
+        <aside class="lg:col-span-4 lg:sticky lg:top-28 space-y-6">
+          {
+            tocHeadings.length > 0 && (
+              <div class="surface-card rounded-2xl p-6 space-y-4">
+                <p class="font-mono text-xs uppercase tracking-[0.14em] text-ink-muted">
+                  {t.legalDoc.tocTitle}
+                </p>
+                <nav aria-label={t.legalDoc.tocTitle}>
+                  <ul class="space-y-2.5 text-sm">
+                    {tocHeadings.map((heading) => (
+                      <li>
+                        <a
+                          href={`#${heading.slug}`}
+                          class="block text-ink-secondary hover:text-brass transition-colors leading-snug"
+                        >
+                          {heading.text}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+              </div>
+            )
+          }
+
+          <div class="surface-card rounded-2xl p-6 space-y-3">
+            <a
+              href={appUrl}
+              class="flex items-center justify-between text-sm font-medium text-ink hover:text-brass transition-colors"
+            >
+              <span>{t.legalDoc.backApp}: {appName}</span>
+              <span>→</span>
+            </a>
+            <a
+              href={otherDocUrl}
+              class="flex items-center justify-between text-sm text-ink-secondary hover:text-ink transition-colors pt-2 border-t border-hairline"
+            >
+              <span>
+                {docType === "privacy" ? t.legalDoc.switchDocTerms : t.legalDoc.switchDocPrivacy}
+              </span>
+              <span>→</span>
+            </a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </article>
+</Layout>

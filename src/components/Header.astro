@@ -1,43 +1,190 @@
 ---
+import { getLocaleFromUrl, getTranslations, localizedPath, switchLocalePath } from "../i18n/utils";
+import type { Locale } from "../i18n/ui";
 
+interface Props {
+  lang?: Locale;
+}
+
+const lang = Astro.props.lang ?? getLocaleFromUrl(Astro.url);
+const t = getTranslations(lang);
+const pathname = Astro.url.pathname;
+
+const navLinks = [
+  { label: t.nav.about, href: `${localizedPath("/", lang)}#about` },
+  { label: t.nav.apps, href: localizedPath("/apps", lang), matchPrefix: localizedPath("/apps", lang) },
+  { label: t.nav.projects, href: `${localizedPath("/", lang)}#projects` },
+  { label: t.nav.contact, href: `${localizedPath("/", lang)}#contact` },
+];
+
+const esUrl = switchLocalePath(pathname, "es");
+const enUrl = switchLocalePath(pathname, "en");
 ---
 
 <header
-    class="px-4 lg:px-6 h-14 flex items-center border-b border-gray-800 absolute w-full top-0"
+  class="fixed top-0 left-0 right-0 z-30 w-full max-w-full border-b border-hairline bg-canvas/85 backdrop-blur-md"
 >
-    <a class="flex items-center justify-center" href="/#">
-        <span class="sr-only">Farfan David Dante | FarfetchDev</span>
-        <!-- <span
-            class="font-bold text-lg bg-clip-text text-transparent bg-gradient-to-r from-gray-400 to-blue-600"
-            >FDEV</span
-        > -->
-        <img src="/icon_logo_v2.png" alt="" class="h-8" />
+  <div class="mx-auto w-full max-w-6xl px-4 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-4 min-w-0">
+    <a
+      href={localizedPath("/", lang)}
+      class="group flex items-center gap-2.5 sm:gap-3 min-w-0 focus:outline-none"
+      aria-label="FarfetchDev Home"
+    >
+      <img
+        src="/icon_logo_v2.png"
+        alt="FarfetchDev logo"
+        class="h-8 w-8 shrink-0 rounded-full ring-1 ring-ink/15 transition-transform duration-300 group-hover:scale-105"
+        width="32"
+        height="32"
+      />
+      <div class="flex flex-col leading-none min-w-0">
+        <span class="font-semibold tracking-tight text-ink text-sm sm:text-base truncate">
+          FarfetchDev
+        </span>
+        <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted mt-1 truncate">
+          David Farfan
+        </span>
+      </div>
     </a>
-    <nav class="ml-auto flex gap-4 sm:gap-6">
-        <a
-            class="text-sm font-medium hover:text-blue-400 transition-colors"
-            href="/#about-me"
-        >
-            Sobre mí
-        </a>
-        <a
-            class="text-sm font-medium hover:text-blue-400 transition-colors"
-            href="/#skills"
-        >
-            Habilidades
-        </a>
-        <a
-            class="text-sm font-medium hover:text-blue-400 transition-colors"
-            href="/#projects"
-        >
-            Proyectos
-        </a>
-        <!--  <a
-            class="text-sm font-medium hover:text-blue-400 transition-colors"
-            href="/blog#blog"
-        >
-            Blog
-        </a> -->
+
+    <nav class="hidden md:flex items-center gap-7" aria-label="Primary">
+      {
+        navLinks.map((item) => {
+          const isActive = item.matchPrefix
+            ? pathname === item.matchPrefix || pathname.startsWith(`${item.matchPrefix}/`)
+            : false;
+          return (
+            <a
+              href={item.href}
+              class:list={[
+                "text-sm font-medium transition-colors duration-200 whitespace-nowrap",
+                isActive ? "text-brass" : "text-ink-secondary hover:text-ink",
+              ]}
+            >
+              {item.label}
+            </a>
+          );
+        })
+      }
     </nav>
+
+    <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+      <!-- Language Switcher -->
+      <div
+        class="inline-flex items-center rounded-full border border-hairline bg-surface/90 p-0.5 font-mono text-xs"
+        role="group"
+        aria-label="Language switcher"
+      >
+        <a
+          href={esUrl}
+          hreflang="es"
+          class:list={[
+            "px-2 sm:px-2.5 py-1 rounded-full transition-colors",
+            lang === "es"
+              ? "bg-brass text-canvas font-semibold"
+              : "text-ink-secondary hover:text-ink",
+          ]}
+        >
+          ES
+        </a>
+        <a
+          href={enUrl}
+          hreflang="en"
+          class:list={[
+            "px-2 sm:px-2.5 py-1 rounded-full transition-colors",
+            lang === "en"
+              ? "bg-brass text-canvas font-semibold"
+              : "text-ink-secondary hover:text-ink",
+          ]}
+        >
+          EN
+        </a>
+      </div>
+
+      <!-- Mobile menu button -->
+      <button
+        id="mobile-menu-toggle"
+        type="button"
+        class="md:hidden inline-flex items-center justify-center h-9 w-9 rounded-lg border border-hairline bg-surface text-ink hover:border-ink/25 transition-colors shrink-0"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+        aria-label={t.nav.menuLabel}
+      >
+        <svg
+          id="menu-icon-open"
+          class="h-5 w-5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+        >
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        <svg
+          id="menu-icon-close"
+          class="h-5 w-5 hidden"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+        >
+          <path d="M6 6l12 12M18 6l-12 12" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <div
+    id="mobile-nav-drawer"
+    class="hidden md:hidden w-full border-t border-hairline bg-surface/95 backdrop-blur-lg"
+  >
+    <nav class="mx-auto max-w-6xl px-4 py-4 flex flex-col gap-1" aria-label="Mobile">
+      {
+        navLinks.map((item) => (
+          <a
+            href={item.href}
+            data-mobile-link
+            class="px-3 py-2.5 rounded-lg text-base font-medium text-ink-secondary hover:text-ink hover:bg-surface-elevated transition-colors"
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
 </header>
-<script></script>
+
+<script>
+  const toggleBtn = document.getElementById("mobile-menu-toggle");
+  const drawer = document.getElementById("mobile-nav-drawer");
+  const iconOpen = document.getElementById("menu-icon-open");
+  const iconClose = document.getElementById("menu-icon-close");
+
+  if (toggleBtn && drawer) {
+    const closeMenu = () => {
+      drawer.classList.add("hidden");
+      toggleBtn.setAttribute("aria-expanded", "false");
+      iconOpen?.classList.remove("hidden");
+      iconClose?.classList.add("hidden");
+    };
+
+    toggleBtn.addEventListener("click", () => {
+      const isOpen = !drawer.classList.contains("hidden");
+      if (isOpen) {
+        closeMenu();
+      } else {
+        drawer.classList.remove("hidden");
+        toggleBtn.setAttribute("aria-expanded", "true");
+        iconOpen?.classList.add("hidden");
+        iconClose?.classList.remove("hidden");
+      }
+    });
+
+    drawer.querySelectorAll("[data-mobile-link]").forEach((link) => {
+      link.addEventListener("click", closeMenu);
+    });
+  }
+</script>

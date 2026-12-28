@@ -1,0 +1,84 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import AppCard from "../AppCard.astro";
+import { getTranslations, localizedPath } from "../../i18n/utils";
+import type { Locale } from "../../i18n/ui";
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = getTranslations(lang);
+
+const apps = (await getCollection("apps", ({ data }) => data.lang === lang)).sort(
+  (a, b) => a.data.order - b.data.order
+);
+---
+
+<Layout title={t.appsPage.title} description={t.appsPage.description} lang={lang}>
+  <section class="pt-10 pb-16 sm:pt-20 sm:pb-20">
+    <div class="mx-auto max-w-6xl px-4 sm:px-8 space-y-10 sm:space-y-12">
+      <div class="space-y-5 max-w-3xl animate-fade-up">
+        <a
+          href={localizedPath("/", lang)}
+          class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-ink-muted hover:text-brass transition-colors"
+        >
+          <svg
+            class="h-3.5 w-3.5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M19 12H5M11 19l-7-7 7-7" />
+          </svg>
+          <span>{t.appsPage.backHome}</span>
+        </a>
+
+        <p class="section-kicker">{t.appsPage.kicker}</p>
+        <h1 class="font-serif text-4xl sm:text-5xl font-medium text-ink leading-tight">
+          {t.appsPage.heading}
+        </h1>
+        <p class="text-base sm:text-lg text-ink-secondary leading-relaxed">
+          {t.appsPage.lead}
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+        {apps.map((app) => <AppCard app={app} lang={lang} />)}
+      </div>
+
+      <!-- Direct link to Legal Hub -->
+      <div class="surface-card rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+        <div class="space-y-1.5">
+          <p class="font-mono text-xs uppercase tracking-[0.14em] text-jade">
+            {t.legalPage.kicker}
+          </p>
+          <p class="text-lg font-medium text-ink">{t.legalBanner.heading}</p>
+          <p class="text-sm text-ink-secondary">{t.legalBanner.description}</p>
+        </div>
+        <a
+          href={localizedPath("/legal", lang)}
+          class="shrink-0 inline-flex items-center gap-2 rounded-xl bg-surface-elevated border border-hairline px-5 py-3 text-sm font-semibold text-ink hover:border-brass/50 hover:text-brass transition-colors"
+        >
+          <span>{t.legalBanner.cta}</span>
+          <svg
+            class="h-4 w-4"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M5 12h14M13 5l7 7-7 7" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

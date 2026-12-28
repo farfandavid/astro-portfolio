@@ -1,0 +1,105 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { getTranslations, localizedPath } from "../i18n/utils";
+import type { Locale } from "../i18n/ui";
+
+interface Props {
+  app: CollectionEntry<"apps">;
+  lang: Locale;
+}
+
+const { app, lang } = Astro.props;
+const t = getTranslations(lang);
+const { appSlug, title, tagline, category, statusLabel, banner, accent, techStack } = app.data;
+
+const appUrl = localizedPath(`/apps/${appSlug}`, lang);
+const privacyUrl = localizedPath(`/apps/${appSlug}/privacy`, lang);
+const termsUrl = localizedPath(`/apps/${appSlug}/terms`, lang);
+
+const accentDotClass =
+  accent === "emerald"
+    ? "bg-jade"
+    : accent === "coral"
+      ? "bg-terracotta"
+      : "bg-brass";
+---
+
+<article class="surface-card surface-card-interactive rounded-2xl overflow-hidden flex flex-col">
+  <a href={appUrl} class="group relative block aspect-[16/10] overflow-hidden bg-surface-subtle">
+    <img
+      src={banner}
+      alt={`${title} artwork`}
+      loading="lazy"
+      class="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+    />
+    <div
+      class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-canvas/85 via-canvas/25 to-transparent"
+      aria-hidden="true"
+    >
+    </div>
+    <span
+      class="absolute top-3.5 left-3.5 inline-flex items-center gap-2 rounded-full bg-canvas/80 backdrop-blur-md border border-hairline px-3 py-1 font-mono text-[11px] text-ink"
+    >
+      <span class:list={["h-1.5 w-1.5 rounded-full", accentDotClass]}></span>
+      {statusLabel}
+    </span>
+  </a>
+
+  <div class="p-6 flex flex-col flex-1 justify-between gap-5">
+    <div class="space-y-2.5">
+      <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted">
+        {category}
+      </p>
+      <h3 class="font-serif text-2xl font-medium text-ink tracking-tight">
+        <a href={appUrl} class="hover:text-brass transition-colors">
+          {title}
+        </a>
+      </h3>
+      <p class="text-sm text-ink-secondary leading-relaxed">
+        {tagline}
+      </p>
+    </div>
+
+    <div class="space-y-4">
+      <div class="flex flex-wrap gap-1.5">
+        {
+          techStack.slice(0, 4).map((item) => (
+            <span class="rounded-md bg-ink/[0.04] border border-hairline px-2 py-0.5 font-mono text-[11px] text-ink-secondary">
+              {item}
+            </span>
+          ))
+        }
+      </div>
+
+      <div class="pt-4 border-t border-hairline flex items-center justify-between gap-3">
+        <a
+          href={appUrl}
+          class="inline-flex items-center gap-1.5 text-sm font-semibold text-brass hover:text-brass-soft transition-colors"
+        >
+          <span>{t.appsSection.viewApp}</span>
+          <svg
+            class="h-4 w-4"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M5 12h14M13 5l7 7-7 7" />
+          </svg>
+        </a>
+
+        <div class="flex items-center gap-3 text-xs font-mono text-ink-muted">
+          <a href={privacyUrl} class="hover:text-ink transition-colors">
+            {t.appsSection.privacyLink}
+          </a>
+          <span aria-hidden="true">·</span>
+          <a href={termsUrl} class="hover:text-ink transition-colors">
+            {t.appsSection.termsLink}
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
