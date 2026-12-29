@@ -1,7 +1,7 @@
 ---
-import { getCollection } from "astro:content";
 import Layout from "../../layouts/Layout.astro";
-import AppCard from "../AppCard.astro";
+import ProjectCard from "../ProjectCard.astro";
+import { getProjectsByKind } from "../../data/projects";
 import { getTranslations, localizedPath } from "../../i18n/utils";
 import type { Locale } from "../../i18n/ui";
 
@@ -11,10 +11,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = getTranslations(lang);
-
-const apps = (await getCollection("apps", ({ data }) => data.lang === lang)).sort(
-  (a, b) => a.data.order - b.data.order
-);
+const apps = getProjectsByKind("app");
 ---
 
 <Layout title={t.appsPage.title} description={t.appsPage.description} lang={lang}>
@@ -26,7 +23,7 @@ const apps = (await getCollection("apps", ({ data }) => data.lang === lang)).sor
           class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-ink-muted hover:text-brass transition-colors"
         >
           <svg
-            class="h-3.5 w-3.5"
+            class="h-3.5 w-3.5 shrink-0"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -48,8 +45,8 @@ const apps = (await getCollection("apps", ({ data }) => data.lang === lang)).sor
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
-        {apps.map((app) => <AppCard app={app} lang={lang} />)}
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-7">
+        {apps.map((item) => <ProjectCard item={item} lang={lang} />)}
       </div>
     </div>
   </section>

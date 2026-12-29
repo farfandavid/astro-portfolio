@@ -1,0 +1,411 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import LinkIcon from "../LinkIcon.astro";
+import { getTranslations, localizedPath } from "../../i18n/utils";
+import type { Locale } from "../../i18n/ui";
+import {
+  getOtherProjects,
+  getProjectBaseRoute,
+  getProjectCopy,
+  resolveLinkLabel,
+  type ProjectItem,
+} from "../../data/projects";
+
+interface Props {
+  item: ProjectItem;
+  lang: Locale;
+}
+
+const { item, lang } = Astro.props;
+const t = getTranslations(lang);
+const copy = getProjectCopy(item, lang);
+
+const isApp = item.kind === "app";
+const baseRoute = getProjectBaseRoute(item.kind);
+const backUrl = localizedPath(baseRoute, lang);
+const backLabel = isApp ? t.appDetail.backToApps : t.projectDetail.backToProjects;
+
+const hasPlayStoreLink = item.links.some((l) => l.type === "google-play");
+const primaryLink = item.links[0];
+const contactEmail = item.contactEmail ?? "farfetchdev@hotmail.com";
+
+const privacyUrl = item.legal?.privacyUrl
+  ? item.legal.privacyUrl
+  : item.legal?.hasPrivacy
+    ? localizedPath(`${baseRoute}/${item.slug}/privacy`, lang)
+    : undefined;
+
+const termsUrl = item.legal?.termsUrl
+  ? item.legal.termsUrl
+  : item.legal?.hasTerms
+    ? localizedPath(`${baseRoute}/${item.slug}/terms`, lang)
+    : undefined;
+
+const showLegalBox = Boolean(privacyUrl || termsUrl || item.legal?.showDataDeletion);
+
+const otherItems = getOtherProjects(item.kind, item.slug);
+
+const accentTextClass =
+  item.accent === "emerald"
+    ? "text-jade"
+    : item.accent === "coral"
+      ? "text-terracotta"
+      : "text-brass";
+---
+
+<Layout
+  title={`${item.title} | FarfetchDev`}
+  description={copy.summary}
+  lang={lang}
+  ogImage={item.image}
+>
+  <article class="pt-10 pb-16 sm:pt-16 sm:pb-20">
+    <div class="mx-auto max-w-6xl px-4 sm:px-8 space-y-12 sm:space-y-14">
+      <!-- Breadcrumb -->
+      <a
+        href={backUrl}
+        class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-ink-muted hover:text-brass transition-colors"
+      >
+        <svg
+          class="h-3.5 w-3.5 shrink-0"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M19 12H5M11 19l-7-7 7-7" />
+        </svg>
+        <span>{backLabel}</span>
+      </a>
+
+      <!-- Hero Header + Artwork/Preview -->
+      <header class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <div class="lg:col-span-6 space-y-5 animate-fade-up min-w-0">
+          <p class:list={["font-mono text-xs uppercase tracking-[0.16em]", accentTextClass]}>
+            {copy.category} · {item.year}
+          </p>
+          <h1 class="font-serif text-3xl sm:text-5xl font-medium text-ink leading-[1.08]">
+            {item.title}
+          </h1>
+          <p class="text-base sm:text-lg text-ink-secondary leading-relaxed">
+            {copy.tagline}
+          </p>
+
+          <!-- Unified Action Bar: Play Store, Web, GitHub, Extra Links, + Legal shortcuts -->
+          <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-2">
+            {
+              item.links.map((link, idx) => {
+                const isPrimary = idx === 0;
+                return (
+                  <a
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class:list={[
+                      "inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-colors",
+                      isPrimary
+                        ? "bg-brass text-canvas hover:bg-brass-soft"
+                        : "border border-hairline bg-surface text-ink hover:border-brass/50 hover:text-brass",
+                    ]}
+                  >
+                    <LinkIcon kind={link.type} class="h-4 w-4 shrink-0" />
+                    <span>{resolveLinkLabel(link, lang, isPrimary ? "action" : "short")}</span>
+                  </a>
+                );
+              })
+            }
+
+            {
+              isApp && !hasPlayStoreLink && (
+                <span class="inline-flex items-center gap-2 rounded-xl border border-hairline bg-surface px-4 py-2.5 text-xs font-medium text-ink-secondary">
+                  <LinkIcon kind="google-play" class="h-4 w-4 shrink-0 text-jade" />
+                  <span>{t.appsSection.comingSoon}</span>
+                </span>
+              )
+            }
+
+            {
+              privacyUrl && (
+                <a
+                  href={privacyUrl}
+                  class="inline-flex items-center gap-2 rounded-xl border border-hairline bg-surface px-4 py-2.5 text-sm font-medium text-ink hover:border-jade/50 hover:text-jade transition-colors"
+                >
+                  {t.appDetail.readPrivacy}
+                </a>
+              )
+            }
+            {
+              termsUrl && (
+                <a
+                  href={termsUrl}
+                  class="inline-flex items-center gap-2 rounded-xl border border-hairline bg-surface px-4 py-2.5 text-sm font-medium text-ink hover:border-brass/50 hover:text-brass transition-colors"
+                >
+                  {t.appDetail.readTerms}
+                </a>
+              )
+            }
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 min-w-0">
+          <div class="surface-card rounded-2xl overflow-hidden aspect-video">
+            <img
+              src={item.image}
+              alt={`${item.title} preview`}
+              class="h-full w-full object-cover"
+            />
+          </div>
+        </div>
+      </header>
+
+      <!-- Metadata Strip -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 py-6 border-y border-hairline">
+        <div class="min-w-0">
+          <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted">
+            {t.appDetail.platformLabel}
+          </p>
+          <p class="mt-1 text-sm font-medium text-ink">{item.platforms.join(" · ")}</p>
+        </div>
+        <div class="min-w-0">
+          <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted">
+            {t.appDetail.statusLabel}
+          </p>
+          <p class="mt-1 text-sm font-medium text-jade">{copy.statusLabel}</p>
+        </div>
+        {
+          item.packageName ? (
+            <div class="min-w-0">
+              <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted">
+                {t.appDetail.packageLabel}
+              </p>
+              <p class="mt-1 font-mono text-xs text-brass break-all">{item.packageName}</p>
+            </div>
+          ) : (
+            <div class="min-w-0">
+              <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted">
+                {t.projectDetail.yearLabel}
+              </p>
+              <p class="mt-1 text-sm font-medium text-ink">{item.year}</p>
+            </div>
+          )
+        }
+        <div class="min-w-0">
+          <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted">
+            {t.appDetail.supportLabel}
+          </p>
+          <a
+            href={`mailto:${contactEmail}`}
+            class="mt-1 block font-mono text-xs text-ink hover:text-brass transition-colors break-all"
+          >
+            {contactEmail}
+          </a>
+        </div>
+      </div>
+
+      <!-- Body + Sidebar -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+        <div class="lg:col-span-7 space-y-10 sm:space-y-12 min-w-0">
+          <!-- Overview Paragraphs -->
+          <section class="space-y-4">
+            <h2 class="font-mono text-xs uppercase tracking-[0.14em] text-brass">
+              {isApp ? t.appDetail.overviewTitle : t.projectDetail.overviewTitle}
+            </h2>
+            <div class="editorial-prose">
+              {copy.overview.map((paragraph) => <p>{paragraph}</p>)}
+            </div>
+          </section>
+
+          <!-- Key Features -->
+          {
+            copy.highlights.length > 0 && (
+              <section class="space-y-5">
+                <h2 class="font-mono text-xs uppercase tracking-[0.14em] text-brass">
+                  {t.appDetail.featuresTitle}
+                </h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {copy.highlights.map((feature) => (
+                    <div class="surface-card rounded-xl p-5 space-y-2 min-w-0">
+                      <h3 class="text-base font-semibold text-ink">{feature.title}</h3>
+                      <p class="text-sm text-ink-secondary leading-relaxed">
+                        {feature.description}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )
+          }
+        </div>
+
+        <!-- Right Sidebar -->
+        <aside class="lg:col-span-5 space-y-6 min-w-0">
+          <!-- Links Box (for any project with Play Store, Web, GitHub, Demo, Docs, Video, etc.) -->
+          {
+            primaryLink && (
+              <div class="surface-card rounded-2xl p-5 sm:p-6 space-y-4">
+                <h2 class="font-mono text-xs uppercase tracking-[0.14em] text-brass">
+                  {t.projectDetail.linksBoxTitle}
+                </h2>
+                <p class="text-sm text-ink-secondary leading-relaxed">
+                  {t.projectDetail.linksBoxText}
+                </p>
+                <div class="flex flex-col gap-2.5 pt-1">
+                  {item.links.map((link) => {
+                    const iconColor =
+                      link.type === "google-play"
+                        ? "text-jade"
+                        : link.type === "web"
+                          ? "text-brass"
+                          : "text-ink";
+                    return (
+                      <a
+                        href={link.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="flex items-center justify-between gap-3 rounded-xl border border-hairline bg-canvas/70 px-4 py-3 text-sm font-medium text-ink hover:border-brass/50 hover:text-brass transition-colors"
+                      >
+                        <span class="inline-flex items-center gap-2.5 min-w-0">
+                          <LinkIcon kind={link.type} class={`h-4 w-4 shrink-0 ${iconColor}`} />
+                          <span class="truncate">
+                            {resolveLinkLabel(link, lang, "action")}
+                          </span>
+                        </span>
+                        <span class="font-mono text-xs text-ink-muted shrink-0">↗</span>
+                      </a>
+                    );
+                  })}
+                </div>
+              </div>
+            )
+          }
+
+          <!-- Privacy & Permissions Snapshot (when configured) -->
+          {
+            copy.privacySnapshot && copy.privacySnapshot.length > 0 && (
+              <div class="surface-card rounded-2xl p-5 sm:p-6 space-y-4">
+                <h2 class="font-mono text-xs uppercase tracking-[0.14em] text-jade">
+                  {t.appDetail.privacySnapshotTitle}
+                </h2>
+                <dl class="divide-y divide-hairline">
+                  {copy.privacySnapshot.map((row) => (
+                    <div class="py-3 first:pt-0 last:pb-0 flex flex-col gap-0.5">
+                      <dt class="font-mono text-[11px] uppercase tracking-[0.1em] text-ink-muted">
+                        {row.label}
+                      </dt>
+                      <dd class="text-sm text-ink break-words">{row.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            )
+          }
+
+          <!-- Tech Stack -->
+          <div class="surface-card rounded-2xl p-5 sm:p-6 space-y-4">
+            <h2 class="font-mono text-xs uppercase tracking-[0.14em] text-ink-muted">
+              {t.appDetail.techTitle}
+            </h2>
+            <div class="flex flex-wrap gap-2">
+              {
+                item.techStack.map((tech) => (
+                  <span class="rounded-lg bg-ink/[0.04] border border-hairline px-3 py-1.5 font-mono text-xs text-ink">
+                    {tech}
+                  </span>
+                ))
+              }
+            </div>
+          </div>
+
+          <!-- Per-Project Legal & Data Deletion Card -->
+          {
+            showLegalBox && (
+              <div class="surface-card rounded-2xl p-5 sm:p-6 space-y-4">
+                <h2 class="font-mono text-xs uppercase tracking-[0.14em] text-brass">
+                  {t.appDetail.legalBoxTitle}
+                </h2>
+                <p class="text-sm text-ink-secondary leading-relaxed">
+                  {t.appDetail.legalBoxText}
+                </p>
+                <div class="flex flex-col gap-2.5 pt-1">
+                  {privacyUrl && (
+                    <a
+                      href={privacyUrl}
+                      class="flex items-center justify-between rounded-xl border border-hairline bg-canvas/70 px-4 py-3 text-sm font-medium text-ink hover:border-jade/50 hover:text-jade transition-colors"
+                    >
+                      <span>{t.appDetail.readPrivacy}</span>
+                      <span class="font-mono text-xs text-ink-muted">→</span>
+                    </a>
+                  )}
+                  {termsUrl && (
+                    <a
+                      href={termsUrl}
+                      class="flex items-center justify-between rounded-xl border border-hairline bg-canvas/70 px-4 py-3 text-sm font-medium text-ink hover:border-brass/50 hover:text-brass transition-colors"
+                    >
+                      <span>{t.appDetail.readTerms}</span>
+                      <span class="font-mono text-xs text-ink-muted">→</span>
+                    </a>
+                  )}
+                </div>
+
+                {item.legal?.showDataDeletion && (
+                  <div class="pt-4 border-t border-hairline space-y-3">
+                    <h3 class="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted">
+                      {t.appDetail.dataDeletionTitle}
+                    </h3>
+                    <p class="text-xs text-ink-secondary leading-relaxed">
+                      {t.appDetail.dataDeletionText}
+                    </p>
+                    <a
+                      href={`mailto:${contactEmail}?subject=${encodeURIComponent(`${t.appDetail.dataDeletionSubjectPrefix}${item.title}`)}`}
+                      class="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 w-full rounded-xl bg-brass px-4 py-3 text-sm font-semibold text-canvas hover:bg-brass-soft transition-colors text-center"
+                    >
+                      <span>{t.appDetail.dataDeletionAction}</span>
+                    </a>
+                  </div>
+                )}
+              </div>
+            )
+          }
+        </aside>
+      </div>
+
+      <!-- Other Items in Same Category -->
+      {
+        otherItems.length > 0 && (
+          <section class="pt-12 border-t border-hairline space-y-6">
+            <h2 class="font-mono text-xs uppercase tracking-[0.14em] text-ink-muted">
+              {isApp ? t.appDetail.otherAppsTitle : t.projectDetail.otherProjectsTitle}
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+              {otherItems.map((other) => {
+                const otherCopy = getProjectCopy(other, lang);
+                return (
+                  <a
+                    href={localizedPath(`${baseRoute}/${other.slug}`, lang)}
+                    class="surface-card surface-card-interactive rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5 min-w-0"
+                  >
+                    <img
+                      src={other.image}
+                      alt={other.title}
+                      class="h-36 sm:h-20 w-full sm:w-32 rounded-xl object-cover shrink-0 border border-hairline"
+                      loading="lazy"
+                    />
+                    <div class="space-y-1 min-w-0">
+                      <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted">
+                        {otherCopy.category}
+                      </p>
+                      <p class="font-serif text-xl text-ink truncate">{other.title}</p>
+                      <p class="text-xs text-ink-secondary line-clamp-2">{otherCopy.tagline}</p>
+                    </div>
+                  </a>
+                );
+              })}
+            </div>
+          </section>
+        )
+      }
+    </div>
+  </article>
+</Layout>

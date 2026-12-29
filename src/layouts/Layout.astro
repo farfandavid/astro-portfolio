@@ -13,7 +13,7 @@ interface Props {
 }
 
 const currentLang = Astro.props.lang ?? getLocaleFromUrl(Astro.url);
-const { title, description, ogImage = "/icon_logo_v2.png" } = Astro.props;
+const { title, description, ogImage = "/logo.png" } = Astro.props;
 
 const siteOrigin = Astro.site?.toString().replace(/\/$/, "") ?? "https://farfetchdev.web.app";
 const canonicalUrl = `${siteOrigin}${Astro.url.pathname}`;
@@ -30,7 +30,8 @@ const fullOgImage = ogImage.startsWith("http") ? ogImage : `${siteOrigin}${ogIma
     <meta name="description" content={description} />
     <meta name="author" content="Farfan David Dante | FarfetchDev" />
     <meta name="theme-color" content="#0C0D0F" />
-    <link rel="icon" type="image/png" href="/icon_logo_v2.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate icon" type="image/png" href="/logo.png" />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="alternate" hreflang="es" href={esHref} />
     <link rel="alternate" hreflang="en" href={enHref} />

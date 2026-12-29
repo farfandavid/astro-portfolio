@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <!-- Matte obsidian-charcoal circle -->
+  <circle cx="256" cy="256" r="244" fill="#181A1F" />
+  <circle cx="256" cy="256" r="243" stroke="#F3EFE6" stroke-opacity="0.1" stroke-width="2" />
+  <!-- Brushed brass inner ring -->
+  <circle cx="256" cy="256" r="212" stroke="#E0A458" stroke-width="10" />
+  <!-- Left angle bracket < -->
+  <path
+    d="M174 172L98 256L174 340V307L128 256L174 205V172Z"
+    fill="#E0A458"
+  />
+  <!-- Right angle bracket > -->
+  <path
+    d="M338 172L414 256L338 340V307L384 256L338 205V172Z"
+    fill="#E0A458"
+  />
+  <!-- Center geometric F in warm ivory -->
+  <path
+    d="M210 172H306V204H244V242H296V274H244V340H210V172Z"
+    fill="#F3EFE6"
+  />
+</svg>

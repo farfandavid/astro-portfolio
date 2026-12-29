@@ -1,20 +1,19 @@
 ---
-import { getCollection, type CollectionEntry } from "astro:content";
-import AppDetailView from "../../../../components/views/AppDetailView.astro";
+import ProjectDetailView from "../../../../components/views/ProjectDetailView.astro";
+import { getProjectsByKind, type ProjectItem } from "../../../../data/projects";
 
-export async function getStaticPaths() {
-  const apps = await getCollection("apps", ({ data }) => data.lang === "en");
-  return apps.map((app) => ({
-    params: { slug: app.data.appSlug },
-    props: { app },
+export function getStaticPaths() {
+  return getProjectsByKind("app").map((item) => ({
+    params: { slug: item.slug },
+    props: { item },
   }));
 }
 
 interface Props {
-  app: CollectionEntry<"apps">;
+  item: ProjectItem;
 }
 
-const { app } = Astro.props;
+const { item } = Astro.props;
 ---
 
-<AppDetailView app={app} lang="en" />
+<ProjectDetailView item={item} lang="en" />

@@ -1,8 +1,7 @@
 ---
-import { getCollection } from "astro:content";
 import Layout from "../../layouts/Layout.astro";
-import AppCard from "../AppCard.astro";
 import ProjectCard from "../ProjectCard.astro";
+import { getProjectsByKind } from "../../data/projects";
 import { getTranslations, localizedPath } from "../../i18n/utils";
 import type { Locale } from "../../i18n/ui";
 
@@ -13,13 +12,8 @@ interface Props {
 const { lang } = Astro.props;
 const t = getTranslations(lang);
 
-const apps = (await getCollection("apps", ({ data }) => data.lang === lang)).sort(
-  (a, b) => a.data.order - b.data.order
-);
-
-const projects = (
-  await getCollection("projects", ({ data }) => data.lang === lang)
-).sort((a, b) => a.data.order - b.data.order);
+const apps = getProjectsByKind("app");
+const projects = getProjectsByKind("web");
 
 const contactChannels = [
   {
@@ -188,7 +182,7 @@ const contactChannels = [
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-7">
-        {apps.map((app) => <AppCard app={app} lang={lang} />)}
+        {apps.map((item) => <ProjectCard item={item} lang={lang} />)}
       </div>
     </div>
   </section>
@@ -196,18 +190,38 @@ const contactChannels = [
   <!-- 03 / Web & AI Projects -->
   <section id="projects" class="py-16 sm:py-24 section-divider scroll-mt-20">
     <div class="mx-auto max-w-6xl px-4 sm:px-8 space-y-10 sm:space-y-12">
-      <div class="space-y-3 max-w-2xl">
-        <p class="section-kicker">{t.projectsSection.kicker}</p>
-        <h2 class="font-serif text-3xl sm:text-4xl font-medium text-ink leading-tight">
-          {t.projectsSection.heading}
-        </h2>
-        <p class="text-ink-secondary text-base leading-relaxed">
-          {t.projectsSection.subheading}
-        </p>
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div class="space-y-3 max-w-2xl min-w-0">
+          <p class="section-kicker">{t.projectsSection.kicker}</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-medium text-ink leading-tight">
+            {t.projectsSection.heading}
+          </h2>
+          <p class="text-ink-secondary text-base leading-relaxed">
+            {t.projectsSection.subheading}
+          </p>
+        </div>
+
+        <a
+          href={localizedPath("/projects", lang)}
+          class="inline-flex items-center gap-2 text-sm font-semibold text-brass hover:text-brass-soft transition-colors shrink-0"
+        >
+          <span>{t.projectsSection.viewAll}</span>
+          <svg
+            class="h-4 w-4"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M5 12h14M13 5l7 7-7 7" />
+          </svg>
+        </a>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-7">
-        {projects.map((project) => <ProjectCard project={project} lang={lang} />)}
+        {projects.map((item) => <ProjectCard item={item} lang={lang} />)}
       </div>
     </div>
   </section>

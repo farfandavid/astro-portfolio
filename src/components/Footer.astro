@@ -1,4 +1,5 @@
 ---
+import { getProjectsByKind } from "../data/projects";
 import { getTranslations, localizedPath } from "../i18n/utils";
 import type { Locale } from "../i18n/ui";
 
@@ -8,6 +9,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = getTranslations(lang);
+const apps = getProjectsByKind("app");
 const year = new Date().getFullYear();
 ---
 
@@ -18,11 +20,11 @@ const year = new Date().getFullYear();
       <div class="md:col-span-6 space-y-4">
         <a href={localizedPath("/", lang)} class="inline-flex items-center gap-3">
           <img
-            src="/icon_logo_v2.png"
+            src="/logo.svg"
             alt="FarfetchDev"
-            class="h-8 w-8 rounded-full ring-1 ring-ink/15"
-            width="32"
-            height="32"
+            class="h-9 w-9 rounded-full"
+            width="36"
+            height="36"
           />
           <span class="font-semibold text-lg tracking-tight text-ink">FarfetchDev</span>
         </a>
@@ -107,7 +109,7 @@ const year = new Date().getFullYear();
             </a>
           </li>
           <li>
-            <a href={`${localizedPath("/", lang)}#projects`} class="hover:text-ink transition-colors">
+            <a href={localizedPath("/projects", lang)} class="hover:text-ink transition-colors">
               {t.nav.projects}
             </a>
           </li>
@@ -125,21 +127,18 @@ const year = new Date().getFullYear();
           {t.footer.appsTitle}
         </p>
         <ul class="space-y-2.5 text-sm text-ink-secondary">
-          <li>
-            <a href={localizedPath("/apps/elixir-order", lang)} class="hover:text-ink transition-colors">
-              Elixir Order
-            </a>
-          </li>
-          <li>
-            <a href={localizedPath("/apps/giradecide", lang)} class="hover:text-ink transition-colors">
-              GiraDecide
-            </a>
-          </li>
-          <li>
-            <a href={localizedPath("/apps/order-bottles", lang)} class="hover:text-ink transition-colors">
-              Order Bottles!
-            </a>
-          </li>
+          {
+            apps.map((app) => (
+              <li>
+                <a
+                  href={localizedPath(`/apps/${app.slug}`, lang)}
+                  class="hover:text-ink transition-colors"
+                >
+                  {app.title}
+                </a>
+              </li>
+            ))
+          }
         </ul>
       </div>
     </div>
